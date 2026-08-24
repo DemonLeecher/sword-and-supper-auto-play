@@ -228,7 +228,49 @@
         }
       }
 
-      // Chef in Hurry
+      // House
+      const houseHeader = document.querySelector(".ui-panel-header");
+      if (houseHeader && /mysterious building/i.test(houseHeader.textContent)) {
+        const yesBtn = Array.from(
+          document.querySelectorAll(".skill-button-label")
+        ).find((b) => /yes/i.test(b.textContent));
+        const noBtn = Array.from(
+          document.querySelectorAll(".skill-button-label")
+        ).find((b) => /no/i.test(b.textContent));
+
+        if (CONFIG.houseAutoYes && yesBtn) {
+          await clickWithDelay(yesBtn);
+          log("House event: auto-picked YES 🏠");
+        } else if (!CONFIG.houseAutoYes && noBtn) {
+          await clickWithDelay(noBtn);
+          log("House event: auto-picked NO 🏠");
+        }
+        return; // stop further skill picking for this frame
+      }
+
+      // Mini Boss
+      if (
+        headerText.includes("dangerous creatures") &&
+        headerText.includes("investigate?")
+      ) {
+        const fightBtn = Array.from(
+          document.querySelectorAll(".skill-button-label")
+        ).find((b) => /fight/i.test(b.textContent));
+        const nopeBtn = Array.from(
+          document.querySelectorAll(".skill-button-label")
+        ).find((b) => /nope/i.test(b.textContent));
+
+        if (CONFIG.miniBossAutoFight && fightBtn) {
+          await clickWithDelay(fightBtn);
+          log("Mini Boss: auto-picked 'Let's Fight!'");
+        } else if (!CONFIG.miniBossAutoFight && nopeBtn) {
+          await clickWithDelay(nopeBtn);
+          log("Mini Boss: auto-picked 'Nope'");
+        }
+        return;
+      }
+      
+      /*// Chef in Hurry
       if (
         headerText.includes("")
       ) {
@@ -252,29 +294,9 @@
           );
           return;
         }
-      }
+      }*/
 
-      // House
-      const houseHeader = document.querySelector(".ui-panel-header");
-      if (houseHeader && /mysterious building/i.test(houseHeader.textContent)) {
-        const yesBtn = Array.from(
-          document.querySelectorAll(".skill-button-label")
-        ).find((b) => /yes/i.test(b.textContent));
-        const noBtn = Array.from(
-          document.querySelectorAll(".skill-button-label")
-        ).find((b) => /no/i.test(b.textContent));
-
-        if (CONFIG.houseAutoYes && yesBtn) {
-          await clickWithDelay(yesBtn);
-          log("House event: auto-picked YES 🏠");
-        } else if (!CONFIG.houseAutoYes && noBtn) {
-          await clickWithDelay(noBtn);
-          log("House event: auto-picked NO 🏠");
-        }
-        return; // stop further skill picking for this frame
-      }
-
-      /*// Chef in Hurry
+      // Chef in Hurry
       if (headerText.includes("chef")) {
         const skillButtons = Array.from(
           document.querySelectorAll('.ui-panel-content-skills .skill-button')
@@ -287,29 +309,8 @@
           log(`Chef event: randomly picked option #${randomIndex + 1} 👨‍🍳`);
           return;
         }
-      }*/
-
-      // Mini Boss
-      if (
-        headerText.includes("dangerous creatures") &&
-        headerText.includes("investigate?")
-      ) {
-        const fightBtn = Array.from(
-          document.querySelectorAll(".skill-button-label")
-        ).find((b) => /fight/i.test(b.textContent));
-        const nopeBtn = Array.from(
-          document.querySelectorAll(".skill-button-label")
-        ).find((b) => /nope/i.test(b.textContent));
-
-        if (CONFIG.miniBossAutoFight && fightBtn) {
-          await clickWithDelay(fightBtn);
-          log("Mini Boss: auto-picked 'Let's Fight!'");
-        } else if (!CONFIG.miniBossAutoFight && nopeBtn) {
-          await clickWithDelay(nopeBtn);
-          log("Mini Boss: auto-picked 'Nope'");
-        }
-        return;
       }
+
 
     };
 
